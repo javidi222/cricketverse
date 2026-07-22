@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Players | CricketVerse</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f3f5f7;
+}
+
+/* HEADER */
+
+header{
+background:#0B6623;
+color:white;
+text-align:center;
+padding:25px;
+box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+header h1{
+font-size:42px;
+}
+
+header p{
+margin-top:8px;
+font-size:18px;
+}
+
+/* NAVIGATION */
+
+nav{
+background:#014421;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+padding:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+nav a:hover{
+color:gold;
+}
+
+/* TITLE */
+
+.page-title{
+text-align:center;
+font-size:42px;
+color:#0B6623;
+margin-top:35px;
+font-weight:bold;
+}
+
+/* SEARCH */
+
+.search-box{
+width:90%;
+max-width:500px;
+margin:30px auto;
+}
+
+.search-box input{
+width:100%;
+padding:15px;
+font-size:18px;
+border:2px solid #0B6623;
+border-radius:40px;
+outline:none;
+}
+
+.search-box input:focus{
+box-shadow:0 0 10px rgba(11,102,35,.4);
+}
+
+/* PLAYER GRID */
+
+.container{
+width:92%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+padding-bottom:50px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 18px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:340px;
+object-fit:cover;
+}
+
+.card h2{
+text-align:center;
+padding:15px;
+color:#0B6623;
+}
+
+.info{
+padding:18px;
+line-height:1.8;
+font-size:15px;
+}
+
+.info b{
+color:#0B6623;
+}
+
+button{
+display:block;
+margin:20px auto;
+padding:12px 28px;
+background:#0B6623;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+button:hover{
+background:gold;
+color:black;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:50px;
+background:#0B6623;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+header h1{
+font-size:30px;
+}
+
+.page-title{
+font-size:30px;
+}
+
+nav{
+gap:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🏏 CricketVerse</h1>
+
+<p>Explore India's Greatest Cricket Players</p>
+
+</header>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="news.html">News</a>
+<a href="players.html">Players</a>
+<a href="rankings.html">Rankings</a>
+<a href="records.html">Records</a>
+<a href="worldcup.html">World Cup</a>
+<a href="ipl.html">IPL</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+
+<h1 class="page-title">🇮🇳 Indian Cricket Players</h1>
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 Search any Indian player..."
+onkeyup="searchPlayers()">
+
+</div>
+
+<div class="container" id="playersContainer">
+
+<!-- Rohit Sharma -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/6.png" alt="Rohit Sharma">
+<h2>Rohit Sharma</h2>
+<div class="info">
+<b>Role:</b> Opening Batter<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Off Break<br>
+<b>Nickname:</b> Hitman
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Virat Kohli -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/164_compress.png" alt="Virat Kohli">
+<h2>Virat Kohli</h2>
+<div class="info">
+<b>Role:</b> Batter<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium<br>
+<b>Nickname:</b> King Kohli
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Jasprit Bumrah -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/1124_compress.png" alt="Jasprit Bumrah">
+<h2>Jasprit Bumrah</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Shubman Gill -->
+<div class="card">
+<img src="https://i.pinimg.com/originals/6c/6b/23/6c6b23f7e43531fc176aa83a832b8743.jpg" alt="Shubman Gill">
+<h2>Shubman Gill</h2>
+<div class="info">
+<b>Role:</b> Opening Batter<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Off Break
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Hardik Pandya -->
+<div class="card">
+<img src="https://d16f573ilcot6q.cloudfront.net/wp-content/uploads/2024/10/Hardik-Pandya.webp" alt="Hardik Pandya">
+<h2>Hardik Pandya</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- KL Rahul -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/1125_compress.png" alt="KL Rahul">
+<h2>KL Rahul</h2>
+<div class="info">
+<b>Role:</b> Wicketkeeper Batter<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> -
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Rishabh Pant -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/2972_compress.png" alt="Rishabh Pant">
+<h2>Rishabh Pant</h2>
+<div class="info">
+<b>Role:</b> Wicketkeeper Batter<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> -
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Ravindra Jadeja -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/9_compress.png" alt="Ravindra Jadeja">
+<h2>Ravindra Jadeja</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Orthodox
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Suryakumar Yadav -->
+<div class="card">
+<img src="https://www.royalchallengers.com/PRRCB01/public/styles/1061x767_landscape/public/2025-12/dl.beatsnoop.com-3000-IK9Oyu4M0m_0.jpg?itok=p_Bjpw6m">
+<h2>Suryakumar Yadav</h2>
+<div class="info">
+<b>Role:</b> Batter<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Mohammed Siraj -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/3840_compress.png" alt="Mohammed Siraj">
+<h2>Mohammed Siraj</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Axar Patel -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/1113_compress.png" alt="Axar Patel">
+<h2>Axar Patel</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Orthodox
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Washington Sundar -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/2973_compress.png" alt="Washington Sundar">
+<h2>Washington Sundar</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Right-arm Off Spin
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Shivam Dube -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/11089_compress.png">
+<h2>Shivam Dube</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Nitish Kumar Reddy -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ40zkqfhVyDPwK_9ByS8JxVvUowD85hQ5gKhoSKEpG31FgLFZTB0kFbmOl&s=10">
+<h2>Nitish Kumar Reddy</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Krunal Pandya -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/17.png" alt="Krunal Pandya">
+<h2>Krunal Pandya</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Orthodox
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Rahul Tewatia -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/174.png" alt="Rahul Tewatia">
+<h2>Rahul Tewatia</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Leg Break
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Deepak Hooda -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/215.png"">
+<h2>Deepak Hooda</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Off Break
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Ramandeep Singh -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/991.png" alt="Ramandeep Singh">
+<h2>Ramandeep Singh</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Mohammed Shami -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/94_compress.png" alt="Mohammed Shami">
+<h2>Mohammed Shami</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Arshdeep Singh -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/125.png" alt="Arshdeep Singh">
+<h2>Arshdeep Singh</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Fast Medium
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Prasidh Krishna -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/11092_compress.png"">
+<h2>Prasidh Krishna</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Harshit Rana -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/1483.png" alt="Harshit Rana">
+<h2>Harshit Rana</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Avesh Khan -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/109.png?v=3.41">
+<h2>Avesh Khan</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast Medium
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Khaleel Ahmed -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/8.png">
+<h2>Khaleel Ahmed</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Fast Medium
+</div>
+<button>View Profile</button>
+</div>
+
+
+<!-- Umran Malik -->
+<div class="card">
+<img src="https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_320,q_50/lsci/db/PICTURES/CMS/343200/343263.1.png">
+<h2>Umran Malik</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Akash Deep -->
+<div class="card">
+<img src="https://bcciplayerimages-v2.s3.amazonaws.com/resizedimageskirti/11107_compress.png">
+<h2>Akash Deep</h2>
+<div class="info">
+<b>Role:</b> Fast Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Fast Medium
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Shardul Thakur -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/105.png" alt="Shardul Thakur">
+<h2>Shardul Thakur</h2>
+<div class="info">
+<b>Role:</b> Bowling All-rounder<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Kuldeep Yadav -->
+<div class="card">
+<img src="https://documents.bcci.tv/resizedimageskirti/261_compress.png" alt="Kuldeep Yadav">
+<h2>Kuldeep Yadav</h2>
+<div class="info">
+<b>Role:</b> Spinner<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Chinaman
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Yuzvendra Chahal -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/10.png" alt="Yuzvendra Chahal">
+<h2>Yuzvendra Chahal</h2>
+<div class="info">
+<b>Role:</b> Leg Spinner<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Leg Break
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Varun Chakravarthy -->
+<div class="card">
+<img src="https://documents.bcci.tv/playerheadshot/bcci/1000*1280/11100.png">
+<h2>Varun Chakravarthy</h2>
+<div class="info">
+<b>Role:</b> Mystery Spinner<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Leg Break
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Ravi Bishnoi -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/520.png">
+<h2>Ravi Bishnoi</h2>
+<div class="info">
+<b>Role:</b> Leg Spinner<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Leg Break
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Ravichandran Ashwin -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/8.png" alt="R Ashwin">
+<h2>Ravichandran Ashwin</h2>
+<div class="info">
+<b>Role:</b> Spin All-rounder<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Off Spin
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Harpreet Brar -->
+<div class="card">
+<img src="https://static.toiimg.com/photo/120897403.cms">
+<h2>Harpreet Brar</h2>
+<div class="info">
+<b>Role:</b> Spin All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Orthodox
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Sai Kishore -->
+<div class="card">
+<img src="https://static.toiimg.com/photo/120687120.cms">
+<h2>Sai Kishore</h2>
+<div class="info">
+<b>Role:</b> Spinner<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Orthodox
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Shahbaz Ahmed -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/523.png" alt="Shahbaz Ahmed">
+<h2>Shahbaz Ahmed</h2>
+<div class="info">
+<b>Role:</b> All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Orthodox
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Mayank Markande -->
+<div class="card">
+<img src="https://images.mykhel.com/webp/images/cricket/players/5/11075.jpg?v=6">
+<h2>Mayank Markande</h2>
+<div class="info">
+<b>Role:</b> Leg Spinner<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Leg Break
+</div>
+<button>View Profile</button>
+</div>
+
+
+<!-- Amit Mishra -->
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/71d3Vv2t+BL.jpg">
+<h2>Amit Mishra</h2>
+<div class="info">
+<b>Role:</b> Leg Spinner<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Leg Break
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Bhuvneshwar Kumar -->
+<div class="card">
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/15.png" alt="Bhuvneshwar Kumar">
+<h2>Bhuvneshwar Kumar</h2>
+<div class="info">
+<b>Role:</b> Swing Bowler<br>
+<b>Batting:</b> Right Hand Bat<br>
+<b>Bowling:</b> Right-arm Medium Fast
+</div>
+<button>View Profile</button>
+</div>
+
+<!-- Abhishek Sharma -->
+<div class="card">
+<img src="https://documents.bcci.tv/playerheadshot/bcci/1000*1280/11099.png">
+<h2>Abhishek Sharma</h2>
+<div class="info">
+<b>Role:</b> Batting All-rounder<br>
+<b>Batting:</b> Left Hand Bat<br>
+<b>Bowling:</b> Left-arm Orthodox
+</div>
+<button>View Profile</button>
+</div>
+
+</div> <!-- End of playersContainer -->
+
+<footer>
+<h2>🏏 CricketVerse</h2>
+<p>Explore India's Best Cricketers</p>
+<p>© 2026 CricketVerse</p>
+</footer>
+
+<script>
+function searchPlayers() {
+
+let input = document.getElementById("searchInput").value.toLowerCase();
+
+let cards = document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+let playerName = card.querySelector("h2").textContent.toLowerCase();
+
+if(playerName.includes(input)){
+card.style.display = "block";
+}else{
+card.style.display = "none";
+}
+
+});
+
+}
+</script>
+
+</body>
+</html>
+
